@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ambiente Cloud de Desarrollo | Solicitud de aprobación</title>
+<link rel="stylesheet" href="./Presupuesto Cloud · Ambiente Desarrollo _ TCO_files/all.min.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#0b0f19;--panel:#111827;--card:#1e293b;--text:#eef2f6;--muted:#9aa9c1;--blue:#60a5fa;--green:#34d399;--yellow:#fbbf24;--purple:#a78bfa}
+body{background:var(--bg);color:var(--text);font-family:'Segoe UI',Arial,sans-serif;display:flex;justify-content:center;align-items:center;min-height:100vh;padding:1.5rem}
+.presentation{width:min(1280px,100%);background:var(--panel);border-radius:2rem;box-shadow:0 30px 60px rgba(0,0,0,.75);overflow:hidden}
+.header{padding:1.6rem 3rem 1.1rem;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(255,255,255,.06)}
+.header h1{font-size:1.8rem;letter-spacing:-.02em}
+.subtitle{margin-top:.35rem;color:var(--muted);font-size:.86rem}
+.badge{background:rgba(59,130,246,.14);border:1px solid rgba(59,130,246,.28);color:var(--blue);border-radius:40px;padding:.5rem 1rem;font-size:.78rem;font-weight:700}
+.slide{display:none;padding:2rem 3rem 1.4rem;animation:fade .35s ease}
+.slide.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.title{display:flex;align-items:center;gap:.6rem;text-transform:uppercase;letter-spacing:1px;color:#8193b2;font-size:.82rem;font-weight:800;margin-bottom:1.2rem}
+.title i{color:var(--blue)}
+.hero{min-height:520px;border:1px solid rgba(255,255,255,.06);border-radius:1.5rem;padding:3.2rem;display:flex;flex-direction:column;justify-content:center;background:radial-gradient(circle at 88% 15%,rgba(59,130,246,.18),transparent 26%),linear-gradient(145deg,#1a2435,#101827)}
+.eyebrow{color:var(--blue);text-transform:uppercase;letter-spacing:1.5px;font-size:.75rem;font-weight:800;margin-bottom:1rem}
+.hero h2{font-size:2.35rem;line-height:1.15;max-width:930px;margin-bottom:1.1rem}
+.hero p{font-size:1.02rem;line-height:1.65;color:#bec9da;max-width:850px}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1.7rem}
+.metric{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:1rem;padding:1rem}
+.metric strong{display:block;font-size:1.35rem;color:var(--blue);margin-bottom:.25rem}
+.metric span{font-size:.72rem;color:var(--muted)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.8rem}
+.card{background:linear-gradient(145deg,#1e293b,#0f172a);border:1px solid rgba(255,255,255,.07);border-radius:1.25rem;padding:1.25rem 1.35rem}
+.card h3{font-size:.98rem;margin:.35rem 0 .45rem}
+.card p,.card li{color:#adbacd;font-size:.78rem;line-height:1.55}
+.card ul{list-style:none;display:grid;gap:.38rem;margin-top:.65rem}
+.card li{display:flex;align-items:flex-start;gap:.5rem}
+.card li i{color:var(--green);font-size:.68rem;margin-top:.23rem}
+.icon{color:var(--blue);font-size:1.4rem}
+.blue{border-top:3px solid var(--blue)}.green{border-top:3px solid var(--green)}.yellow{border-top:3px solid var(--yellow)}.purple{border-top:3px solid var(--purple)}.red{border-top:3px solid #f87171}
+.highlight{border-left:4px solid var(--blue);background:rgba(59,130,246,.07);border-radius:.3rem 1rem 1rem .3rem;padding:.9rem 1rem;color:#bcc9dc;font-size:.78rem;margin-top:1rem}
+.architecture{display:grid;grid-template-columns:repeat(5,1fr);gap:.7rem;margin-top:1.2rem}
+.node{min-height:145px;text-align:center;padding:1rem;background:#1e293b;border:1px solid rgba(96,165,250,.2);border-radius:1rem}
+.node i{display:block;color:var(--blue);font-size:1.45rem;margin:.15rem 0 .7rem}
+.node strong{display:block;font-size:.78rem;margin-bottom:.35rem}
+.node span{font-size:.68rem;line-height:1.35;color:#93a4bc}
+.budget{display:grid;grid-template-columns:1fr 1.15fr;gap:1.2rem}
+.budget-card{background:linear-gradient(145deg,#1e293b,#0f172a);border-radius:1.5rem;border:1px solid rgba(255,255,255,.07);padding:1.7rem}
+.budget-card .label{color:#8193b2;text-transform:uppercase;letter-spacing:1px;font-size:.75rem;font-weight:800;margin-bottom:1rem}
+.numbers{display:flex;justify-content:space-between;align-items:flex-end;gap:.8rem}
+.number span{display:block;color:#9aa9c1;font-size:.75rem;margin-bottom:.35rem}
+.number strong{font-size:2.35rem}
+.number.exact strong{color:#e2e8f0}.number.top strong{color:var(--blue)}
+.number small{font-size:.9rem;color:#94a3b8}
+.cost-table-wrap{max-height:520px;overflow:auto;border:1px solid rgba(255,255,255,.07);border-radius:1rem}
+table{width:100%;border-collapse:collapse;font-size:.74rem}
+thead{position:sticky;top:0;background:#1e293b}
+th{text-align:left;padding:.75rem;color:#94a3b8;text-transform:uppercase;font-size:.65rem;letter-spacing:.4px}
+td{padding:.65rem .75rem;color:#cbd5e1;border-top:1px solid rgba(255,255,255,.05)}
+td:nth-last-child(1),th:nth-last-child(1){text-align:right}
+.cat{display:inline-block;border-radius:20px;padding:.18rem .55rem;font-size:.62rem;font-weight:800}
+.c1{background:rgba(59,130,246,.15);color:var(--blue)}.c2{background:rgba(139,92,246,.15);color:var(--purple)}.c3{background:rgba(245,158,11,.15);color:var(--yellow)}.c4{background:rgba(16,185,129,.15);color:var(--green)}.c5{background:rgba(236,72,153,.15);color:#f472b6}
+.total td{background:#1e293b;color:var(--blue);font-weight:800;font-size:.82rem}
+.faq-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:.8rem}
+.faq{background:rgba(30,41,59,.78);border:1px solid rgba(255,255,255,.06);border-radius:1rem;padding:1rem}
+.faq h3{color:var(--blue);font-size:.86rem;margin-bottom:.35rem}
+.faq p{color:#b6c3d7;font-size:.75rem;line-height:1.5}
+.close{min-height:520px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;border:1px solid rgba(96,165,250,.18);border-radius:1.5rem;background:radial-gradient(circle at 50% 20%,rgba(59,130,246,.16),transparent 35%),#101827;padding:3rem}
+.close h2{font-size:2.2rem;max-width:900px;margin:.8rem auto}
+.close p{max-width:820px;color:#bcc8d8;line-height:1.65}
+.request{margin-top:1.5rem;background:var(--blue);color:#07111f;border-radius:40px;padding:.85rem 1.4rem;font-weight:850}
+.nav-bar{display:flex;justify-content:space-between;align-items:center;padding:1rem 3rem 1.4rem;border-top:1px solid rgba(255,255,255,.06)}
+.dots{display:flex;gap:.45rem}.dot{width:9px;height:9px;border:0;border-radius:10px;background:#344258;cursor:pointer}.dot.active{width:28px;background:var(--blue)}
+.nav-right{display:flex;align-items:center;gap:1rem}.counter{color:#7d8ba3;font-size:.76rem}.buttons{display:flex;gap:.6rem}
+.btn{border:0;border-radius:40px;padding:.62rem 1.15rem;font-weight:750;font-size:.78rem;cursor:pointer}.secondary{background:#1e293b;color:#cbd5e1;border:1px solid rgba(255,255,255,.08)}.primary{background:var(--blue);color:#08111f}
+@media(max-width:900px){body{padding:.5rem}.header,.nav-bar{padding-left:1.2rem;padding-right:1.2rem}.slide{padding:1.2rem}.header{align-items:flex-start;gap:.8rem}.header h1{font-size:1.35rem}.grid2,.grid3,.grid4,.budget,.faq-grid,.metrics,.architecture{grid-template-columns:1fr 1fr}.architecture{display:grid}.hero{padding:2rem;min-height:auto}.hero h2{font-size:1.75rem}.close{min-height:450px}.subtitle{display:none}}
+@media(max-width:600px){.grid2,.grid3,.grid4,.budget,.faq-grid,.metrics{grid-template-columns:1fr}.architecture{grid-template-columns:repeat(2,1fr)}.badge{display:none}.nav-right{gap:.4rem}.counter{display:none}.slide{min-height:650px}}
+</style>
+</head>
+<body>
+<div class="presentation">
+<div class="header">
+  <div><h1>Ambiente Cloud de Desarrollo</h1><div class="subtitle"><i class="fas fa-cloud" style="color:#60a5fa"></i> Solicitud de aprobación · Replica técnica para la entrega a Coopidrogas</div></div>
+  <div class="badge"><i class="fas fa-file-signature"></i> Presentación ejecutiva</div>
+</div>
+<div class="slides-container">
+
+<div class="slide active" data-slide="0">
+  <div class="hero">
+    <div class="eyebrow">Apertura</div>
+    <h2>Un ambiente controlado para aprender, validar y operar la solución de Coopidrogas</h2>
+    <p>Proponemos continuar con una replica técnica del entorno desarrollado por Babel. Su propósito no es desarrollar nuevamente la solución final, sino preparar al equipo para desplegarla, integrarla, operarla y darle soporte después de la entrega.</p>
+    <div class="metrics">
+      <div class="metric"><strong>Replica funcional</strong><span>Arquitectura equivalente y entorno controlado</span></div>
+      <div class="metric"><strong>Autonomía técnica</strong><span>Menor dependencia de explicaciones externas</span></div>
+      <div class="metric"><strong>Entrega preparada</strong><span>Práctica antes de trabajar sobre el entorno final</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="slide" data-slide="1">
+  <div class="title"><i class="fas fa-timeline"></i> Estado actual y contexto</div>
+  <div class="grid2">
+    <div class="card blue">
+      <i class="fas fa-code-branch icon"></i><h3>Avance actual</h3>
+      <p>La infraestructura del proyecto Entorno Cloud se encuentra entre un <strong style="color:#60a5fa">40 % y 50 %</strong> de avance.</p>
+      <ul><li><i class="fas fa-check-circle"></i><span>Existe una base técnica sobre la cual continuar.</span></li><li><i class="fas fa-check-circle"></i><span>Aún faltan integraciones, validaciones y procedimientos operativos.</span></li></ul>
+    </div>
+    <div class="card yellow">
+      <i class="fas fa-truck-loading icon"></i><h3>Situación de la entrega</h3>
+      <p>Babel desarrollará la solución final y será responsable de entregarla. Nuestro equipo debe conocer su arquitectura y procedimientos para asumir soporte posterior.</p>
+    </div>
+  </div>
+  <div class="highlight"><i class="fas fa-exclamation-triangle" style="color:#fbbf24;margin-right:.5rem"></i><strong>Riesgo:</strong> aprender directamente sobre la solución entregada puede concentrar configuraciones por primera vez, dificultades de integración y posibles afectaciones durante el proceso operativo.</div>
+</div>
+
+<div class="slide" data-slide="2">
+  <div class="title"><i class="fas fa-sitemap"></i> Qué es el ambiente de desarrollo</div>
+  <div class="architecture">
+    <div class="node"><i class="fas fa-cloud"></i><strong>Plataforma Azure</strong><span>Recursos, gobernanza y redes</span></div>
+    <div class="node"><i class="fas fa-database"></i><strong>Datos</strong><span>Azure SQL y Cosmos DB</span></div>
+    <div class="node"><i class="fas fa-bolt"></i><strong>Aplicación</strong><span>Functions y Static Web Apps</span></div>
+    <div class="node"><i class="fas fa-route"></i><strong>Integración</strong><span>Service Bus, Event Hubs y Event Grid</span></div>
+    <div class="node"><i class="fas fa-shield-alt"></i><strong>Operación</strong><span>Key Vault, Monitor y DevOps</span></div>
+  </div>
+  <div class="grid2" style="margin-top:1rem">
+    <div class="card blue"><h3>Replica funcional</h3><p>Una arquitectura representativa de la solución que utilizará Coopidrogas, diseñada para ensayar configuraciones y relaciones entre componentes.</p></div>
+    <div class="card purple"><h3>Integraciones objetivo</h3><p>Conexión Farma Local, Dominium y SyncAgent, además de Azure DevOps: gobernanza, pipelines y grupos de variables.</p></div>
+  </div>
+</div>
+
+<div class="slide" data-slide="3">
+  <div class="title"><i class="fas fa-shield-virus"></i> Por qué necesitamos continuar</div>
+  <div class="grid2">
+    <div class="card red">
+      <i class="fas fa-exclamation-circle icon"></i><h3>Sin la replica</h3>
+      <ul><li><i class="fas fa-times-circle" style="color:#f87171"></i><span>Procedimientos probados por primera vez en la entrega real.</span></li><li><i class="fas fa-times-circle" style="color:#f87171"></i><span>Mayor dependencia de terceros y especialistas externos.</span></li><li><i class="fas fa-times-circle" style="color:#f87171"></i><span>Mayor exposición a errores, retrasos y retrabajo.</span></li></ul>
+    </div>
+    <div class="card green">
+      <i class="fas fa-check-double icon"></i><h3>Con la replica</h3>
+      <ul><li><i class="fas fa-check-circle"></i><span>Validamos decisiones técnicas e integraciones de extremo a extremo.</span></li><li><i class="fas fa-check-circle"></i><span>Identificamos fallas sin afectar la solución entregada por Babel.</span></li><li><i class="fas fa-check-circle"></i><span>Definimos procedimientos de soporte y recuperación repetibles.</span></li></ul>
+    </div>
+  </div>
+  <div class="highlight"><strong>Riesgos que buscamos reducir:</strong> configuración incorrecta · integración fallida · retrabajo · retrasos · dependencia externa.</div>
+</div>
+
+<div class="slide" data-slide="4">
+  <div class="title"><i class="fas fa-graduation-cap"></i> Qué aprenderá y practicará el equipo</div>
+  <div class="grid3">
+    <div class="card blue"><i class="fas fa-code icon"></i><h3>Desplegar y diagnosticar</h3><ul><li><i class="fas fa-check-circle"></i><span>Componentes Cloud de extremo a extremo.</span></li><li><i class="fas fa-check-circle"></i><span>Dependencias e integraciones externas.</span></li><li><i class="fas fa-check-circle"></i><span>Diagnóstico y resolución de errores.</span></li></ul></div>
+    <div class="card purple"><i class="fas fa-project-diagram icon"></i><h3>Operar con gobernanza</h3><ul><li><i class="fas fa-check-circle"></i><span>Alcance de perfiles y reglas de acceso.</span></li><li><i class="fas fa-check-circle"></i><span>Repositorios y protocolos de ramas.</span></li><li><i class="fas fa-check-circle"></i><span>Pipelines y grupos de variables.</span></li></ul></div>
+    <div class="card green"><i class="fas fa-undo icon"></i><h3>Recuperar y repetir</h3><ul><li><i class="fas fa-check-circle"></i><span>Despliegues controlados y rollback.</span></li><li><i class="fas fa-check-circle"></i><span>Simulación de incidencias comunes.</span></li><li><i class="fas fa-check-circle"></i><span>Documentación de procedimientos.</span></li></ul></div>
+  </div>
+  <div class="highlight"><strong>Resultado esperado:</strong> autonomía técnica para mantener la solución sin depender de explicaciones externas en cada procedimiento.</div>
+</div>
+
+<div class="slide" data-slide="5">
+  <div class="title"><i class="fas fa-box-open"></i> Entregables al finalizar</div>
+  <div class="grid3">
+    <div class="card blue"><i class="fas fa-server icon"></i><h3>Ambiente y código</h3><ul><li><i class="fas fa-check-circle"></i><span>Ambiente Cloud operativo.</span></li><li><i class="fas fa-check-circle"></i><span>Infraestructura desplegada como código.</span></li><li><i class="fas fa-check-circle"></i><span>Configuraciones documentadas.</span></li></ul></div>
+    <div class="card purple"><i class="fas fa-plug icon"></i><h3>Integración y operación</h3><ul><li><i class="fas fa-check-circle"></i><span>Integraciones validadas.</span></li><li><i class="fas fa-check-circle"></i><span>Monitoreo y alertas configurados.</span></li><li><i class="fas fa-check-circle"></i><span>Responsabilidades definidas.</span></li></ul></div>
+    <div class="card green"><i class="fas fa-file-alt icon"></i><h3>Procedimientos reutilizables</h3><ul><li><i class="fas fa-check-circle"></i><span>Instalación, despliegue y rollback.</span></li><li><i class="fas fa-check-circle"></i><span>Soporte y recuperación.</span></li><li><i class="fas fa-check-circle"></i><span>Matriz de incidencias y lecciones aprendidas.</span></li></ul></div>
+  </div>
+  <div class="highlight"><i class="fas fa-route" style="color:#60a5fa;margin-right:.5rem"></i>También se valida un <strong>plan de despliegue completo</strong> que podrá reutilizarse en la entrega final de Babel.</div>
+</div>
+
+<div class="slide" data-slide="6">
+  <div class="title"><i class="fas fa-coins"></i> Presupuesto mensual</div>
+  <div class="budget">
+    <div class="budget-card">
+      <div class="label">Proyección y límite de aprobación</div>
+      <div class="numbers">
+        <div class="number exact"><span>Costo mensual proyectado</span><strong>$540.03 <small>USD</small></strong></div>
+        <div class="number top"><span>Tope solicitado</span><strong>$600 <small>USD</small></strong></div>
+      </div>
+      <div class="highlight"><i class="fas fa-shield-alt" style="color:#fbbf24;margin-right:.5rem"></i>Contingencia de <strong>$60 USD</strong> para absorber fluctuaciones PaaS/IaaS sin solicitudes adicionales.</div>
+    </div>
+    <div class="card purple">
+      <i class="fas fa-chart-line icon"></i><h3>Valor de la inversión</h3>
+      <p>Varios servicios se facturan por consumo, por lo que el costo real puede variar mes a mes. Esta aprobación no financia el desarrollo de la solución final: financia aprendizaje, validación y preparación operativa.</p>
+      <ul><li><i class="fas fa-check-circle"></i><span>Menos errores durante la entrega.</span></li><li><i class="fas fa-check-circle"></i><span>Menos retrasos y retrabajo.</span></li><li><i class="fas fa-check-circle"></i><span>Conocimiento y documentación reutilizables.</span></li></ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide" data-slide="7">
+  <div class="title"><i class="fas fa-list-ul"></i> Desglose de servicios · costo mensual estimado</div>
+  <div class="cost-table-wrap">
+  <table><thead><tr><th>Categoría</th><th>Servicio</th><th>Configuración principal</th><th>Región</th><th>USD/mes</th></tr></thead><tbody>
+  <tr><td><span class="cat c1">Compute</span></td><td>Virtual Machines</td><td>SymmetricDS central · A3 · 4 cores, 7 GB</td><td>East US</td><td>$175.20</td></tr>
+  <tr><td><span class="cat c1">Compute</span></td><td>Virtual Machines</td><td>SymmetricDS laboratorio · A2 · 2 cores, 3.5 GB</td><td>East US</td><td>$87.60</td></tr>
+  <tr><td><span class="cat c1">Compute</span></td><td>Azure Functions</td><td>Flex Consumption · Backend · 2048 MB</td><td>East US 2</td><td>$0.30</td></tr>
+  <tr><td><span class="cat c2">Datos</span></td><td>Azure SQL Database</td><td>Hiperescala · 1-2 vCore · Reserva 3 años · 10 GB</td><td>East US</td><td>$122.50</td></tr>
+  <tr><td><span class="cat c2">Datos</span></td><td>Azure Cosmos DB</td><td>NoSQL · Escalabilidad automática</td><td>East US</td><td>$0.00</td></tr>
+  <tr><td><span class="cat c3">Análisis</span></td><td>Event Hubs</td><td>Basic · 1 unidad · 730 h</td><td>East US</td><td>$10.95</td></tr>
+  <tr><td><span class="cat c5">Seguridad</span></td><td>Key Vault</td><td>Claves protegidas y HSM administrado</td><td>East US</td><td>$6.00</td></tr>
+  <tr><td><span class="cat c4">Web</span></td><td>Static Web Apps</td><td>Estándar · 1 app · 2 GB extra</td><td>Central US</td><td>$9.00</td></tr>
+  <tr><td><span class="cat c5">DevOps</span></td><td>Azure Monitor</td><td>Log Analytics + Application Insights · 7 dashboards</td><td>East US</td><td>$6.15</td></tr>
+  <tr><td><span class="cat c3">IoT</span></td><td>Event Grid</td><td>Estándar · 1M operaciones</td><td>West US 2</td><td>$0.00</td></tr>
+  <tr><td><span class="cat c2">Integración</span></td><td>Service Bus</td><td>Estándar · 730 h · 1M operaciones</td><td>East US</td><td>$10.92</td></tr>
+  <tr><td><span class="cat c4">Web</span></td><td>Web PubSub</td><td>Estándar · 1 unidad · 1M KiB salida</td><td>East US</td><td>$48.97</td></tr>
+  <tr><td><span class="cat c4">Web</span></td><td>Communication Services</td><td>Chat, correo y llamada recurrente</td><td>East US</td><td>$8.04</td></tr>
+  <tr><td><span class="cat c3">Redes</span></td><td>Application Gateway</td><td>WAF V1 · Mediana · 1 instancia · 400 h</td><td>East US</td><td>$50.40</td></tr>
+  <tr><td><span class="cat c3">Redes</span></td><td>Virtual Network</td><td>2 redes · 100 GB transferencia c/u</td><td>East US</td><td>$4.00</td></tr>
+  <tr class="total"><td colspan="4" style="text-align:right">TOTAL MENSUAL PROYECTADO</td><td>$540.03</td></tr>
+  </tbody></table></div>
+</div>
+
+<div class="slide" data-slide="8">
+  <div class="title"><i class="fas fa-comments"></i> Posibles preguntas</div>
+  <div class="faq-grid">
+    <div class="faq"><h3>¿No podemos hacerlo directamente en el proyecto final?</h3><p>Podría hacerse, pero concentraría todos los riesgos en la entrega real. La replica permite ensayar, corregir y aprender sin afectar la solución de Babel.</p></div>
+    <div class="faq"><h3>¿Será una infraestructura adicional sin uso?</h3><p>Tendrá valor mientras prepara al equipo y genera activos reutilizables: configuraciones, procedimientos, pruebas y conocimientos para Coopidrogas.</p></div>
+    <div class="faq"><h3>¿El equipo debe aprender todos los servicios?</h3><p>No se busca experticia en cada componente. Sí se busca comprender dependencias, responsabilidades, despliegues y operación general.</p></div>
+    <div class="faq"><h3>¿Podemos usar la solución entregada para capacitación?</h3><p>Sería menos seguro: la capacitación requiere ensayar cambios, errores y recuperación sin afectar el entorno que será entregado.</p></div>
+    <div class="faq"><h3>¿Cuánto tiempo se necesita?</h3><p>Al menos un ciclo completo: diseñar, desplegar, integrar, probar, operar, documentar y repetir hasta dominar el procedimiento.</p></div>
+    <div class="faq"><h3>¿Cuál es el retorno de inversión?</h3><p>Reducir errores y costos de retrabajo mientras el equipo adquiere capacidad para ejecutar tareas que de otra forma requerirían mayor dependencia externa.</p></div>
+  </div>
+</div>
+
+<div class="slide" data-slide="9">
+  <div class="close">
+    <div class="eyebrow">Solicitud y cierre</div>
+    <h2>Aprobemos la continuación del ambiente Cloud de desarrollo como replica técnica</h2>
+    <p>La aprobación permitirá completar el ambiente, validar la arquitectura, probar las integraciones, configurar seguridad y monitoreo, y establecer procedimientos de despliegue y soporte.</p>
+    <div class="request"><i class="fas fa-check-circle" style="margin-right:.5rem"></i> Solicitud: aprobar un tope mensual de $600 USD</div>
+    <p style="margin-top:1.1rem;font-size:.82rem">El equipo llegará a la entrega de Babel a Coopidrogas con experiencia práctica, documentación y capacidad operativa para una entrega más segura y predecible.</p>
+  </div>
+</div>
+
+</div>
+<div class="nav-bar">
+  <div class="dots">
+    <button class="dot active" data-goto="0" title="Apertura"></button><button class="dot" data-goto="1" title="Estado actual"></button><button class="dot" data-goto="2" title="Qué es"></button><button class="dot" data-goto="3" title="Por qué"></button><button class="dot" data-goto="4" title="Aprendizaje"></button><button class="dot" data-goto="5" title="Entregables"></button><button class="dot" data-goto="6" title="Presupuesto"></button><button class="dot" data-goto="7" title="Desglose"></button><button class="dot" data-goto="8" title="Preguntas"></button><button class="dot" data-goto="9" title="Cierre"></button>
+  </div>
+  <div class="nav-right"><span class="counter" id="slideCounter">Slide 1 de 10</span><div class="buttons"><button class="btn secondary" id="prevBtn"><i class="fas fa-chevron-left"></i> Anterior</button><button class="btn primary" id="nextBtn">Siguiente <i class="fas fa-chevron-right"></i></button></div></div>
+</div>
+</div>
+<script>
+(function(){
+ const slides=document.querySelectorAll('.slide'),dots=document.querySelectorAll('.dot'),prev=document.getElementById('prevBtn'),next=document.getElementById('nextBtn'),counter=document.getElementById('slideCounter');
+ let current=0,total=slides.length;
+ function goTo(i){if(i<0)i=0;if(i>=total)i=total-1;current=i;slides.forEach((s,n)=>s.classList.toggle('active',n===current));dots.forEach((d,n)=>d.classList.toggle('active',n===current));counter.textContent=`Slide ${current+1} de ${total}`;}
+ prev.onclick=()=>goTo(current-1);next.onclick=()=>goTo(current+1);dots.forEach(d=>d.onclick=()=>goTo(parseInt(d.dataset.goto)));
+ document.onkeydown=e=>{if(e.key==='ArrowLeft')goTo(current-1);if(e.key==='ArrowRight')goTo(current+1);};
+ goTo(0);
+})();
+</script>
+</body>
+</html>
