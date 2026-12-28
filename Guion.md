@@ -32,7 +32,7 @@ El objetivo principal no es desarrollar nuevamente el proyecto final, sino prepa
 
 > El ambiente sera una replica funcional de la arquitectura que utilizara la solucion de Coopidrogas.
 >
-> Permitira trabajar con Azure, Azure SQL Database, Cosmos DB, Azure Functions, Static Web Apps, Service Bus, Azure DevOps (gobernanza, pipelines y grupos de variables) y las integraciones con Conexion Farma Local, Dominium y SyncAgent.
+> Permitira trabajar con Azure, Azure SQL Database, Cosmos DB, Azure Functions, Static Web Apps, Service Bus, Azure DevOps (gobernanza, pipelines y grupos de variables) y las integraciones con EasyConnect y SymmetricDS.
 >
 > No buscamos que el equipo memorice cada componente. Queremos que conozca como se relacionan, como se despliegan y como se operan dentro de una solucion completa.
 
@@ -50,7 +50,7 @@ El objetivo principal no es desarrollar nuevamente el proyecto final, sino prepa
 
 ## 5. Que aprendera y practicara el equipo
 
-> En el ambiente, el equipo podra desplegar componentes Cloud de extremo a extremo, configurar dependencias, integrar Conexión Farma Local, Dominium y SyncAgent, diagnosticar errores y repetir los procedimientos hasta dominarlos.
+> En el ambiente, el equipo podra desplegar componentes Cloud de extremo a extremo, configurar dependencias, gestionar las integraciones con EasyConnect y SymmetricDS, diagnosticar errores y repetir los procedimientos hasta dominarlos.
 >
 > Desde el punto de vista operativo, el equipo entendera la gobernanza y el alcance de cada perfil, la arquitectura de los diferentes repositorios, los protocolos de manejo de ramas, practicara despliegues, ejecutara rollback y documentara los procedimientos de soporte.
 >
@@ -66,23 +66,25 @@ El objetivo principal no es desarrollar nuevamente el proyecto final, sino prepa
 
 ---
 
-## 7. Desglose presupuestario
+## 7. Presupuesto mensual
 
 > El costo mensual proyectado del ambiente es de $540.03 USD.
->
-> El mayor componente corresponde a las dos maquinas virtuales, mientras que otros servicios tienen costos menores o se facturan segun consumo. Los componentes principales incluyen Azure SQL Database, Application Gateway, Virtual Machines, Web PubSub, Communication Services, Service Bus, Event Hubs, Static Web Apps, Azure Functions y los servicios de monitoreo y seguridad.
->
-> Este desglose permite revisar exactamente que servicios forman la proyeccion mensual y facilita ajustar recursos o configuraciones sin perder de vista el tope solicitado.
-
----
-
-## 8. Presupuesto
-
-> El costo mensual proyectado detallado es de $540.03 USD.
 >
 > Varios servicios se facturan por consumo, por lo que el costo real puede variar mes a mes. Recomendamos aprobar un tope maximo de $600 USD mensuales; este valor incluye una contingencia de $60 USD para absorber fluctuaciones sin solicitudes adicionales de aprobacion.
 >
 > En resumen, el presupuesto no corresponde al desarrollo de la solucion final. Es una inversion controlada para aprender, validar y preparar al equipo, reduciendo los riesgos de errores, retrasos y retrabajo durante la entrega.
+
+---
+
+## 8. Desglose presupuestario
+
+> La proyeccion mensual de $540.03 USD se distribuye entre Virtual Machines, Azure SQL Database, Application Gateway, Web PubSub, Communication Services, Service Bus, Event Hubs, Static Web Apps, Azure Functions, Azure Monitor, Key Vault y otros servicios complementarios.
+>
+> El mayor componente corresponde a las dos maquinas virtuales. SymmetricDS central cuesta $175.20 USD mensuales y SymmetricDS laboratorio cuesta $87.60 USD mensuales.
+>
+> Entre los componentes de mayor costo tambien se encuentran Azure SQL Database con $122.50 USD, Application Gateway con $50.40 USD y Web PubSub con $48.97 USD. Los demas servicios tienen costos menores o se facturan segun consumo.
+>
+> Este desglose permite revisar exactamente que servicios forman la proyeccion mensual y facilita ajustar recursos o configuraciones sin perder de vista el tope solicitado de $600 USD mensuales.
 
 
 ## 9. Posibles preguntas
