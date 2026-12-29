@@ -1,11 +1,5 @@
 # Guion de Presentacion: Ambiente Cloud de Desarrollo
 
-## Objetivo de la presentacion
-
-Solicitar la aprobacion para continuar con la implementacion del ambiente Cloud de desarrollo, que sera una replica tecnica de la solucion desarrollada por Babel y que sera entregada a Coopidrogas.
-
-El objetivo principal no es desarrollar nuevamente el proyecto final, sino preparar al equipo para desplegarlo, integrarlo, operarlo y darle soporte una vez realizada la entrega.
-
 ---
 
 ## 1. Apertura
