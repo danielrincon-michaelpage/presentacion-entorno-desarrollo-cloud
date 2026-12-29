@@ -12,7 +12,7 @@ El objetivo principal no es desarrollar nuevamente el proyecto final, sino prepa
 
 > Buenos dias.
 >
-> La propuesta que presentamos hoy es crear un ambiente Cloud de desarrollo que sirva como replica tecnica de la solucion desarrollada por Babel y que sera entregada a Coopidrogas.
+> La propuesta que presentamos hoy es culminar el ambiente de desarrollo Cloud que servira como replica tecnica de la solucion desarrollada por Babel.
 >
 > Esta iniciativa no busca agregar infraestructura sin un proposito. Su objetivo es permitir que el equipo aprenda la arquitectura, practique los despliegues, valide las integraciones y establezca procedimientos de operacion antes de trabajar sobre el entorno final.
 
@@ -22,7 +22,7 @@ El objetivo principal no es desarrollar nuevamente el proyecto final, sino prepa
 
 > Actualmente, la infraestructura del proyecto de Entorno Cloud se encuentra entre un 40 % y un 50 % de avance.
 >
-> Babel ya desarrollo la solucion final para Coopidrogas y sera responsable de entregarla. Nuestro equipo necesita conocer su arquitectura y sus procedimientos para desplegarla, integrarla y mantenerla una vez recibida.
+> Nuestro equipo necesita conocer su arquitectura y sus procedimientos para desplegarla, integrarla y mantenerla una vez recibida.
 >
 > Si todo el aprendizaje se realiza directamente sobre la solucion entregada, aumentan los riesgos de configurar componentes por primera vez, encontrar dificultades en las integraciones y afectar el desarrollo operativo. Por esta razon, proponemos continuar con un ambiente controlado donde el equipo pueda ensayar antes de llegar a la entrega final.
 
@@ -40,7 +40,7 @@ El objetivo principal no es desarrollar nuevamente el proyecto final, sino prepa
 
 ## 4. Por que se necesita continuar con el ambiente
 
-> Sin este ambiente, el equipo llegaria a la entrega con un menor nivel de practica. Los procedimientos se probarian por primera vez durante un proceso que debe ser controlado y predecible.
+> Sin este ambiente, el equipo llegaria a la entrega con un menor nivel de practica. Los procedimientos se probarian por primera vezv en un proceso que debe ser controlado y predecible.
 >
 > Con la replica, podemos validar las decisiones tecnicas, probar integraciones de extremo a extremo, identificar errores y definir procedimientos de soporte sin poner en riesgo la solucion entregada por Babel.
 >
